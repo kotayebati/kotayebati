@@ -6789,7 +6789,7 @@
       }
 
       function readyCard(b) {
-        var links = shareLinks(b.shareText || ("كتيّب إنجليزية للسنة الثالثة ابتدائي: " + b.title + " — وفق المنهاج الجزائري وكتاب My Book of English، مع تمارين ومفتاح إجابات، والسعر " + b.price + " دج. العيّنة مجانية في متجر الكتيّبات التعليمية."));
+        var links = shareLinks(b.shareText || ("كتيّب " + b.subject + " — " + (b.yearLabel || YEAR_NAMES[b.year]) + " ابتدائي: " + b.title + " — وفق المنهاج الجزائري" + (b.subject === "اللغة الإنجليزية" ? " وكتاب My Book of English" : "") + "، مع تمارين ومفتاح إجابات، والسعر " + b.price + " دج. العيّنة مجانية في متجر الكتيّبات التعليمية."));
         var el = document.createElement("article");
         el.className = "card";
         el.innerHTML =
@@ -6797,7 +6797,7 @@
           + '<span class="cov-subject">' + (b.covSub || (b.subject + ' — ' + YEAR_NAMES[b.year] + ' ابتدائي')) + '</span>'
           + '<span class="cov-title">' + b.title + '</span></div>'
           + '<div class="card-body">'
-          + '<div class="meta-line"><span class="meta-tag">' + (b.yearLabel || YEAR_NAMES[b.year]) + '</span><span class="meta-tag">' + b.subject + '</span><span class="meta-tag">' + b.termLabel + '</span>' + (b.noMyBook ? '' : '<span class="meta-tag">وفق My Book of English</span>') + '</div>'
+          + '<div class="meta-line"><span class="meta-tag">' + (b.yearLabel || YEAR_NAMES[b.year]) + '</span><span class="meta-tag">' + b.subject + '</span><span class="meta-tag">' + b.termLabel + '</span>' + (b.subject === "اللغة الإنجليزية" ? '<span class="meta-tag">وفق My Book of English</span>' : '') + '</div>'
           + '<p class="card-desc">' + b.desc + '</p>'
           + '<div class="price-row"><span class="price">' + b.price + ' <small>دج</small></span><span class="price-note">للكتيّب الكامل PDF</span></div>'
           + '<div class="card-actions">'
@@ -6900,7 +6900,7 @@
         lastFocus = document.activeElement;
         modalTitle.textContent = b.title;
         document.getElementById("modalOrder").textContent = "اطلب الكتيّب الكامل — " + b.price + " دج";
-        modalSub.textContent = b.modalSub || (b.subject + " — " + YEAR_NAMES[b.year] + " ابتدائي • وفق كتاب My Book of English • عيّنة من صفحات الكتيّب الكامل (" + b.price + " دج)");
+        modalSub.textContent = b.modalSub || (b.subject + " — " + YEAR_NAMES[b.year] + " ابتدائي" + (b.subject === "اللغة الإنجليزية" ? " • وفق كتاب My Book of English" : "") + " • عيّنة من صفحات الكتيّب الكامل (" + b.price + " دج)");
         modalPages.style.setProperty("--cov", COVER_COLORS[b.coverClass] || "#0b6b4f");
         modalPages.innerHTML = b.pages.map(function (p) {
           return '<div class="sample-page"><p class="pg-label">' + p.label + '</p><h4>' + p.title + '</h4>' + p.html + '</div>';
